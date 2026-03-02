@@ -3,6 +3,7 @@ import pickle
 import pandas as pd
 import requests
 import os
+import gdown
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -11,7 +12,14 @@ st.set_page_config(page_title="Movie Recommender", layout="wide")
 
 API_KEY = os.getenv("TMDB_API_KEY")
 
+# ✅ Download similarity.pkl from Google Drive if not present
+file_id = "1_B9T-vaadC4GoY1E06VuOBy0A-DTB9Lv"
 
+if not os.path.exists("similarity.pkl"):
+    url = f"https://drive.google.com/uc?id={file_id}"
+    gdown.download(url, "similarity.pkl", quiet=False)
+
+# Load data
 movies_dict = pickle.load(open("movies_dict.pkl", "rb"))
 movies = pd.DataFrame(movies_dict)
 
@@ -46,6 +54,7 @@ def recommend(movie):
         recommended_posters.append(fetch_poster(movie_id))
 
     return recommended_movies, recommended_posters
+
 
 st.title("🎬 Movie Recommendation System")
 
